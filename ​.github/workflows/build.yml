@@ -1,0 +1,39 @@
+name: Build JanMedia APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Setup NodeJS
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+
+    - name: Setup Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Install Cordova
+      run: npm install -g cordova
+
+    - name: Create App and Build
+      run: |
+        cordova create app com.janmedia.app JanMedia
+        cd app
+        cordova platform add android
+        echo '<script>window.location.href="https://janmediaonline.blogspot.com/?m=1";</script>' > www/index.html
+        cordova build android
+
+    - name: Upload Final APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: JanMedia-App
+        path: app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
