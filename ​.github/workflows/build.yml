@@ -29,7 +29,7 @@ jobs:
         cordova create app com.janmedia.app JanMedia
         cd app
         cordova platform add android
-        echo '<script>window.location.href="https://janmediaonline.blogspot.com/?m=1";</script>' > www/index.html
+        echo '<script>window.location.href="https://www.januprime.online/?m=1";</script>' > www/index.html
         cordova build android
 
     - name: Upload Final APK
